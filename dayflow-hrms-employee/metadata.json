@@ -1,0 +1,8 @@
+
+{
+  "name": "Dayflow HRMS",
+  "description": "A professional, enterprise-grade employee HR portal for attendance, leave management, payroll, and profile management.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
