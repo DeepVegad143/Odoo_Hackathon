@@ -1,0 +1,8 @@
+
+{
+  "name": "Dayflow HRMS",
+  "description": "A professional, enterprise-grade Human Resource Management System dashboard designed for mid-to-large companies with deep employee management, attendance, leave, and payroll features.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
