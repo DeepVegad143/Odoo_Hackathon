@@ -1,0 +1,176 @@
+# API Testing with REST Client
+
+Use these HTTP requests to test the DayFlow backend APIs.
+
+## Setup
+
+1. Ensure backend server is running on http://localhost:5000
+2. Replace `{{token}}` with actual JWT token after login
+
+---
+
+### Health Check
+
+```http
+GET http://localhost:5000/health
+```
+
+---
+
+## Authentication APIs
+
+### 1. Universal Login
+
+```http
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "userId": "HR_1023_DAYFLOW",
+  "password": "admin123"
+}
+```
+
+### 2. HR Login
+
+```http
+POST http://localhost:5000/api/auth/hr-login
+Content-Type: application/json
+
+{
+  "userId": "HR_1023_DAYFLOW",
+  "password": "admin123"
+}
+```
+
+### 3. Employee Login
+
+```http
+POST http://localhost:5000/api/auth/employee-login
+Content-Type: application/json
+
+{
+  "userId": "DEVE2025001",
+  "password": "DEVE@123"
+}
+```
+
+### 4. Change Password
+
+```http
+POST http://localhost:5000/api/auth/change-password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "currentPassword": "DEVE@123",
+  "newPassword": "NewSecure123"
+}
+```
+
+### 5. Get Current User
+
+```http
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer {{token}}
+```
+
+---
+
+## HR APIs (HR Role Required)
+
+### 1. Create Employee
+
+```http
+POST http://localhost:5000/api/hr/create-employee
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "firstName": "Dev",
+  "lastName": "Patel",
+  "email": "dev.patel@dayflow.com",
+  "yearOfJoining": 2025
+}
+```
+
+### 2. Get All Employees
+
+```http
+GET http://localhost:5000/api/hr/employees
+Authorization: Bearer {{token}}
+```
+
+### 3. Get Single Employee
+
+```http
+GET http://localhost:5000/api/hr/employees/{{employeeId}}
+Authorization: Bearer {{token}}
+```
+
+### 4. Update Employee
+
+```http
+PUT http://localhost:5000/api/hr/employees/{{employeeId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "firstName": "Dev",
+  "lastName": "Patel",
+  "email": "dev.patel.updated@dayflow.com",
+  "status": "ACTIVE"
+}
+```
+
+### 5. Delete Employee (Deactivate)
+
+```http
+DELETE http://localhost:5000/api/hr/employees/{{employeeId}}
+Authorization: Bearer {{token}}
+```
+
+---
+
+## Employee APIs (Employee Role Required)
+
+### 1. Get Profile
+
+```http
+GET http://localhost:5000/api/employee/profile
+Authorization: Bearer {{token}}
+```
+
+### 2. Update Profile
+
+```http
+PUT http://localhost:5000/api/employee/profile
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "email": "updated.email@dayflow.com"
+}
+```
+
+---
+
+## Testing Flow
+
+1. **Create HR User** (manually in MongoDB):
+```json
+{
+  "userId": "HR_1023_DAYFLOW",
+  "password": "$2a$10$hashedpassword",
+  "firstName": "Admin",
+  "lastName": "HR",
+  "role": "HR",
+  "status": "ACTIVE"
+}
+```
+
+2. **HR Login** → Get token
+3. **Create Employee** → Note userId and default password
+4. **Employee Login** with generated credentials
+5. **Change Password** (required on first login)
+6. **Access Employee Dashboard**
